@@ -244,7 +244,8 @@ public class DateTime extends javax.swing.JFrame {
         });
 
         jButton6.setBackground(new java.awt.Color(0, 204, 255));
-        jButton6.setIcon(new javax.swing.ImageIcon("images\\Icon\\chronometer.png")); // NOI18N
+        jButton6.setText("🕐");
+        jButton6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
         jButton6.setBorder(null);
         jButton6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -253,7 +254,8 @@ public class DateTime extends javax.swing.JFrame {
         });
 
         jButton7.setBackground(new java.awt.Color(0, 204, 255));
-        jButton7.setIcon(new javax.swing.ImageIcon("images\\Icon\\chronometer.png")); // NOI18N
+        jButton7.setText("🕐");
+        jButton7.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
         jButton7.setBorder(null);
         jButton7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
