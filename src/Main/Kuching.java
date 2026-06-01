@@ -15,7 +15,17 @@ public class Kuching extends javax.swing.JFrame {
      */
     public Kuching() {
         initComponents();
-        setLocationRelativeTo(null); 
+        scaleMapImage();
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    private void scaleMapImage() {
+        javax.swing.ImageIcon icon = (javax.swing.ImageIcon) jLabel3.getIcon();
+        if (icon != null && icon.getImage() != null) {
+            java.awt.Image scaled = icon.getImage().getScaledInstance(580, 300, java.awt.Image.SCALE_SMOOTH);
+            jLabel3.setIcon(new javax.swing.ImageIcon(scaled));
+        }
     }
 
     /**

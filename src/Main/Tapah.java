@@ -20,7 +20,9 @@ public class Tapah extends javax.swing.JFrame {
  
     public Tapah() {
         initComponents();
-        setLocationRelativeTo(null); 
+        setMinimumSize(new java.awt.Dimension(620, 500));
+        if (getWidth() < 620) setSize(620, Math.max(getHeight(), 500));
+        setLocationRelativeTo(null);
     }
   
 
