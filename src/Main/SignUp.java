@@ -66,7 +66,7 @@ public class SignUp extends javax.swing.JFrame {
         jPanel5.setForeground(new java.awt.Color(204, 153, 255));
         jPanel5.setPreferredSize(new java.awt.Dimension(232, 314));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Login img.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Login img.png")); // NOI18N
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -249,7 +249,7 @@ public class SignUp extends javax.swing.JFrame {
             try
             {
                 // Open the file for appending new user data.
-                FileWriter write = new FileWriter("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\Register.txt", true);
+                FileWriter write = new FileWriter("data/Register.txt", true);
                 PrintWriter print = new PrintWriter(write);
                 // Write the email and password to the file in "email,password" format.
                 String email = jEmail.getText();

@@ -120,7 +120,7 @@ public class onlineBanking extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("ONLINE BANKING");
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Payment\\online banking.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Payment\\online banking.png")); // NOI18N
 
         bnamelbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         bnamelbl.setForeground(new java.awt.Color(0, 0, 0));
@@ -299,7 +299,7 @@ public class onlineBanking extends javax.swing.JFrame {
         try
         {
             // Reading the stored online banking information from a file
-            FileReader read = new FileReader("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\OnlineBankingInfo.txt");
+            FileReader read = new FileReader("data/OnlineBankingInfo.txt");
             Scanner inFile = new Scanner(read);
             // Loop through each line in the file
             while(inFile.hasNextLine())
@@ -331,7 +331,7 @@ public class onlineBanking extends javax.swing.JFrame {
                 // Show success message
                 JOptionPane.showMessageDialog(null, "Payment Successful!" );
                 try{
-                      FileWriter fw = new FileWriter("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\Receipt.txt", true);
+                      FileWriter fw = new FileWriter("data/Receipt.txt", true);
                       PrintWriter detail = new PrintWriter(fw);
                       // Format and generate receipt content
                       String receiptContent = String.format(

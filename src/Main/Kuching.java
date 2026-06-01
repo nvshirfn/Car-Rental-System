@@ -44,7 +44,7 @@ public class Kuching extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Kuching.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\Border\\Kuching.png")); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -65,7 +65,7 @@ public class Kuching extends javax.swing.JFrame {
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/4.png"))); // NOI18N
 
-        jLabel9.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\pin.png")); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon("images\\Icon\\pin.png")); // NOI18N
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
@@ -85,7 +85,7 @@ public class Kuching extends javax.swing.JFrame {
             }
         });
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Bottom.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Border\\Bottom.png")); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);

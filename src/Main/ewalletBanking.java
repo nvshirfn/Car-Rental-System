@@ -108,7 +108,7 @@ public class ewalletBanking extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("E-WALLET");
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Payment\\e-wallet.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Payment\\e-wallet.png")); // NOI18N
 
         ewalletlbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         ewalletlbl.setForeground(new java.awt.Color(0, 0, 0));
@@ -247,7 +247,7 @@ public class ewalletBanking extends javax.swing.JFrame {
         try
         {
             // Reading the stored eWallet banking information from a file
-            FileReader read = new FileReader("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\eWalletBankingInfo.txt");
+            FileReader read = new FileReader("data/eWalletBankingInfo.txt");
             Scanner inFile = new Scanner(read);
             
             // Loop through each line in the file
@@ -279,7 +279,7 @@ public class ewalletBanking extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Payment Successful!" );
                 // Write receipt details to a file
                 try{
-                      FileWriter fw = new FileWriter("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\Receipt.txt", true);
+                      FileWriter fw = new FileWriter("data/Receipt.txt", true);
                       PrintWriter detail = new PrintWriter(fw);
                        // Format and generate receipt content
                       String receiptContent = String.format(

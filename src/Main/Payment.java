@@ -93,19 +93,19 @@ public class Payment extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Payment Border.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\Payment Border.png")); // NOI18N
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Bottom.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Border\\Bottom.png")); // NOI18N
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 153));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 204));
 
-        jLabel18.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Type.png")); // NOI18N
+        jLabel18.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Type.png")); // NOI18N
 
-        jLabel20.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\clock.png")); // NOI18N
+        jLabel20.setIcon(new javax.swing.ImageIcon("images\\clock.png")); // NOI18N
 
-        jLabel21.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\location-pin.png")); // NOI18N
+        jLabel21.setIcon(new javax.swing.ImageIcon("images\\location-pin.png")); // NOI18N
 
         durationlbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         durationlbl.setForeground(new java.awt.Color(0, 0, 0));

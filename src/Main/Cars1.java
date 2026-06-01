@@ -164,25 +164,25 @@ public class Cars1 extends javax.swing.JFrame {
             }
         });
 
-        jLabel4.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Cars\\1.png")); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon("images\\Cars\\1.png")); // NOI18N
 
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Cars\\2.png")); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon("images\\Cars\\2.png")); // NOI18N
 
-        jLabel11.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Type.png")); // NOI18N
+        jLabel11.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Type.png")); // NOI18N
 
-        jLabel12.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Seat.png")); // NOI18N
+        jLabel12.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Seat.png")); // NOI18N
 
-        jLabel13.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Gasoline.png")); // NOI18N
+        jLabel13.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Gasoline.png")); // NOI18N
 
-        jLabel14.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Gearshift.png")); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Gearshift.png")); // NOI18N
 
-        jLabel15.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Gearshift.png")); // NOI18N
+        jLabel15.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Gearshift.png")); // NOI18N
 
-        jLabel16.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Gasoline.png")); // NOI18N
+        jLabel16.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Gasoline.png")); // NOI18N
 
-        jLabel17.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Seat.png")); // NOI18N
+        jLabel17.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Seat.png")); // NOI18N
 
-        jLabel18.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Car Details\\Type.png")); // NOI18N
+        jLabel18.setIcon(new javax.swing.ImageIcon("images\\Car Details\\Type.png")); // NOI18N
 
         jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(255, 255, 255));
@@ -379,7 +379,7 @@ public class Cars1 extends javax.swing.JFrame {
 
         try{
             // Open the file in append mode to store booking details.
-            FileWriter fw = new FileWriter("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\BookingDetails.txt", true);
+            FileWriter fw = new FileWriter("data/BookingDetails.txt", true);
             PrintWriter detail = new PrintWriter(fw);
             // Define car details.
             String cName="Honda Jazz";
@@ -407,7 +407,7 @@ public class Cars1 extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         try{
             // Open the file in append mode to store booking details.
-            FileWriter fw = new FileWriter("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\BookingDetails.txt", true);
+            FileWriter fw = new FileWriter("data/BookingDetails.txt", true);
             PrintWriter detail = new PrintWriter(fw);
             // Define car details.
             String cName="Renault Captur FL";

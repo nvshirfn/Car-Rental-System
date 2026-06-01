@@ -60,24 +60,24 @@ public class PaymentMethod extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Payment Method Border.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\Border\\Payment Method Border.png")); // NOI18N
 
-        jLabel9.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Bottom.png")); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon("images\\Border\\Bottom.png")); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(610, 500));
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 153));
 
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\2.png")); // NOI18N
+        jButton1.setIcon(new javax.swing.ImageIcon("images\\Bank\\2.png")); // NOI18N
 
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\1.png")); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon("images\\Bank\\1.png")); // NOI18N
 
-        jButton3.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\3.png")); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon("images\\Bank\\3.png")); // NOI18N
 
-        jButton4.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\4.png")); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon("images\\Bank\\4.png")); // NOI18N
 
-        jButton5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\5.png")); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon("images\\Bank\\5.png")); // NOI18N
 
-        jButton6.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Bank\\6.png")); // NOI18N
+        jButton6.setIcon(new javax.swing.ImageIcon("images\\Bank\\6.png")); // NOI18N
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
@@ -117,12 +117,12 @@ public class PaymentMethod extends javax.swing.JFrame {
         button6.setForeground(new java.awt.Color(0, 0, 0));
         button6.setText("BOOST");
 
-        jLabel4.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Payment\\e-wallet.png")); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon("images\\Payment\\e-wallet.png")); // NOI18N
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Payment\\online banking.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Payment\\online banking.png")); // NOI18N
 
         jButton7.setBackground(new java.awt.Color(0, 102, 102));
-        jButton7.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\pay.png")); // NOI18N
+        jButton7.setIcon(new javax.swing.ImageIcon("images\\pay.png")); // NOI18N
         jButton7.setBorder(null);
         jButton7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

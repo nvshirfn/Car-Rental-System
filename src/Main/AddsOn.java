@@ -78,9 +78,9 @@ public class AddsOn extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Add ons border.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\Add ons border.png")); // NOI18N
 
-        jLabel9.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Bottom.png")); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon("images\\Border\\Bottom.png")); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(610, 500));
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 153));

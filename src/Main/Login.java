@@ -97,7 +97,7 @@ public class Login extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(0, 204, 204));
         jPanel2.setForeground(new java.awt.Color(204, 153, 255));
 
-        jLabel5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Login img.png")); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon("images\\Login img.png")); // NOI18N
         jLabel5.setText("jLabel5");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -210,7 +210,7 @@ public class Login extends javax.swing.JFrame {
         try
         {
             // Open the file containing registered users' data.
-            FileReader read = new FileReader("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\File_IO\\Register.txt");
+            FileReader read = new FileReader("data/Register.txt");
             Scanner inFile = new Scanner(read);// Use a Scanner to read the file.
             
             // Loop through each line in the file.

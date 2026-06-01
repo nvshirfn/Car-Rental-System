@@ -133,7 +133,7 @@ public class DateTime extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\DateNTime.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\Border\\DateNTime.png")); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -199,7 +199,7 @@ public class DateTime extends javax.swing.JFrame {
         });
 
         jButton2.setBackground(new java.awt.Color(0, 204, 255));
-        jButton2.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\calendar.png")); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon("images\\Icon\\calendar.png")); // NOI18N
         jButton2.setBorder(null);
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -215,7 +215,7 @@ public class DateTime extends javax.swing.JFrame {
 
         jButton3.setBackground(new java.awt.Color(0, 204, 255));
         jButton3.setForeground(new java.awt.Color(0, 204, 255));
-        jButton3.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\calendar.png")); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon("images\\Icon\\calendar.png")); // NOI18N
         jButton3.setBorder(null);
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -225,7 +225,7 @@ public class DateTime extends javax.swing.JFrame {
 
         jButton4.setBackground(new java.awt.Color(0, 204, 255));
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton4.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\Tick2.png")); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon("images\\Icon\\Tick2.png")); // NOI18N
         jButton4.setBorder(null);
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -235,7 +235,7 @@ public class DateTime extends javax.swing.JFrame {
 
         jButton5.setBackground(new java.awt.Color(0, 204, 255));
         jButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton5.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\Tick2.png")); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon("images\\Icon\\Tick2.png")); // NOI18N
         jButton5.setBorder(null);
         jButton5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -244,7 +244,7 @@ public class DateTime extends javax.swing.JFrame {
         });
 
         jButton6.setBackground(new java.awt.Color(0, 204, 255));
-        jButton6.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\chronometer.png")); // NOI18N
+        jButton6.setIcon(new javax.swing.ImageIcon("images\\Icon\\chronometer.png")); // NOI18N
         jButton6.setBorder(null);
         jButton6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -253,7 +253,7 @@ public class DateTime extends javax.swing.JFrame {
         });
 
         jButton7.setBackground(new java.awt.Color(0, 204, 255));
-        jButton7.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Icon\\chronometer.png")); // NOI18N
+        jButton7.setIcon(new javax.swing.ImageIcon("images\\Icon\\chronometer.png")); // NOI18N
         jButton7.setBorder(null);
         jButton7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -261,7 +261,7 @@ public class DateTime extends javax.swing.JFrame {
             }
         });
 
-        jLabel9.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\Border\\Bottom.png")); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon("images\\Border\\Bottom.png")); // NOI18N
         jLabel9.setPreferredSize(new java.awt.Dimension(610, 500));
 
         jButton8.setText("🏠︎ Home");

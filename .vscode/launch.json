@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Car Rental System",
+            "request": "launch",
+            "mainClass": "Main.Login",
+            "vmArgs": "--enable-preview",
+            "runtimeExecutable": "C:\\Program Files\\Java\\jdk-24\\bin\\java.exe"
+        }
+    ]
+}

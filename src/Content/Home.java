@@ -53,7 +53,7 @@ public class Home extends javax.swing.JPanel {
         });
         add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, 170, 60));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Downloads\\[1] JAVA PROJECT JPG\\MultiPanel\\1.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon("images\\MultiPanel\\1.png")); // NOI18N
         add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 580, 660));
     }// </editor-fold>//GEN-END:initComponents
 
