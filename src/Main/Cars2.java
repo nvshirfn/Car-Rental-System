@@ -21,12 +21,27 @@ public class Cars2 extends javax.swing.JFrame {
      */
     public Cars2() {
         initComponents();
-        setLocationRelativeTo(null); 
+        scaleCarImages();
+        setLocationRelativeTo(null);
     }
     public Cars2(String location) {
         initComponents();
-        this.location=location;// Store the passed location in the instance variable.
-        setLocationRelativeTo(null); 
+        this.location=location;
+        scaleCarImages();
+        setLocationRelativeTo(null);
+    }
+
+    private void scaleCarImages() {
+        scaleLabel(jLabel4);
+        scaleLabel(jLabel3);
+    }
+
+    private void scaleLabel(javax.swing.JLabel label) {
+        javax.swing.ImageIcon icon = (javax.swing.ImageIcon) label.getIcon();
+        if (icon != null && icon.getImage() != null) {
+            java.awt.Image scaled = icon.getImage().getScaledInstance(200, 130, java.awt.Image.SCALE_SMOOTH);
+            label.setIcon(new javax.swing.ImageIcon(scaled));
+        }
     }
 
     /**
