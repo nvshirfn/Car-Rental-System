@@ -217,8 +217,9 @@ public class Login extends javax.swing.JFrame {
             while(inFile.hasNextLine())
             {
                 String line = inFile.nextLine();// Read a line from the file.
+                if (line.trim().isEmpty()) continue;
                 StringTokenizer st = new StringTokenizer(line, ",");// Tokenize the line using a comma as the delimiter.
-                
+
                 String email = st.nextToken();// First token is the email.
                 String password = st.nextToken();// Second token is the password.
                
