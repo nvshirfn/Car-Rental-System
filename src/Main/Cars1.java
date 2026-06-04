@@ -51,7 +51,8 @@ public class Cars1 extends javax.swing.JFrame {
 
     private void fixIconLabel(javax.swing.JLabel label, String emoji) {
         javax.swing.ImageIcon icon = (javax.swing.ImageIcon) label.getIcon();
-        if (icon == null || icon.getImage() == null) {
+        boolean missing = (icon == null) || (icon.getIconWidth() <= 0);
+        if (missing) {
             label.setIcon(null);
             label.setText(emoji);
             label.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
@@ -429,7 +430,7 @@ public class Cars1 extends javax.swing.JFrame {
         String carName = "Honda Jazz | RM17.90/Hour";
         double carPrice = 17.90;
         AddsOn add = new AddsOn(carName, carPrice, location);// Show the AddsOn frame, passing car name, price, and location.
-        add.show();
+        add.setVisible(true);
         dispose();// Close the current frame to free resources.
     }//GEN-LAST:event_jButton3ActionPerformed
 
@@ -456,13 +457,13 @@ public class Cars1 extends javax.swing.JFrame {
         String carName = "Renault Captur FL | RM18.90/Hour";
         double carPrice = 18.90;
         AddsOn add = new AddsOn(carName, carPrice, location);
-        add.show();
+        add.setVisible(true);
         dispose();// Close the current frame to free resources.
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         Tapah tp = new Tapah();
-        tp.show();
+        tp.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
