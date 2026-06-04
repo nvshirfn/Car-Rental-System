@@ -7,3 +7,7 @@ null;null;05:58;17:44;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Honda Jazz;17.
 2026-06-04;2026-06-05;12:00;12:14;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9
 2026-06-04;2026-06-05;18:00;18:00;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9
 2026-06-04;2026-06-05;18:00;18:00;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9
+2026-06-04;2026-06-05;18:00;18:00;Lot 456, Jalan Beserah, 25000 Kuantan, Pahang.;Perodua Bezza;15.9
+2026-06-04;2026-06-05;18:00;18:00;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9
+2026-06-04;2026-06-05;18:00;18:00;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9
+2026-06-04;2026-06-05;18:00;18:00;No. 123, Jalan Stesen, 35000 Tapah,  Perak.;Renault Captur FL;18.9

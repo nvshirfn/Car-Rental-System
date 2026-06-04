@@ -17,12 +17,54 @@ public class PaymentMethod extends javax.swing.JFrame {
     public PaymentMethod() {
         initComponents();
         setLocationRelativeTo(null);
+        fixBankButtons();
     }
     public PaymentMethod(String carName, String location) {
         initComponents();
         setLocationRelativeTo(null);
         this.carName=carName;
         this.location=location;
+        fixBankButtons();
+    }
+
+    private void fixBankButtons() {
+        applyBankFallback(jButton1, "MAYBANK",     new java.awt.Color(255, 204, 0));
+        applyBankFallback(jButton2, "CIMB",        new java.awt.Color(200, 16, 46));
+        applyBankFallback(jButton3, "PUBLIC BANK",  new java.awt.Color(255, 255, 255));
+        applyBankFallback(jButton4, "TNG",          new java.awt.Color(0, 174, 239));
+        applyBankFallback(jButton5, "DUITNOW",      new java.awt.Color(255, 50, 50));
+        applyBankFallback(jButton6, "BOOST",        new java.awt.Color(255, 102, 0));
+    }
+
+    private void applyBankFallback(javax.swing.JButton button, String name, java.awt.Color bg) {
+        javax.swing.Icon icon = button.getIcon();
+        if (!(icon instanceof javax.swing.ImageIcon)) {
+            applyTextFallback(button, name, bg);
+            return;
+        }
+        javax.swing.ImageIcon imgIcon = (javax.swing.ImageIcon) icon;
+
+        // Force synchronous load so getIconWidth() is reliable
+        java.awt.MediaTracker tracker = new java.awt.MediaTracker(this);
+        tracker.addImage(imgIcon.getImage(), 0);
+        try { tracker.waitForAll(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+
+        if (imgIcon.getIconWidth() <= 0) {
+            applyTextFallback(button, name, bg);
+        } else {
+            // Scale image to fit inside the button
+            java.awt.Image scaled = imgIcon.getImage().getScaledInstance(140, 120, java.awt.Image.SCALE_SMOOTH);
+            button.setIcon(new javax.swing.ImageIcon(scaled));
+        }
+    }
+
+    private void applyTextFallback(javax.swing.JButton button, String name, java.awt.Color bg) {
+        button.setIcon(null);
+        button.setText("<html><center>" + name + "</center></html>");
+        button.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
+        button.setBackground(bg);
+        button.setForeground(bg.equals(java.awt.Color.WHITE) ? java.awt.Color.BLACK : java.awt.Color.WHITE);
+        button.setOpaque(true);
     }
 
     /**
