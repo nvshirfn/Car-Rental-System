@@ -13,6 +13,8 @@ public class SignUp extends javax.swing.JFrame {
     public SignUp() {
         initComponents();
         setLocationRelativeTo(null);
+        jLabel5.setIcon(null);
+        jLabel5.setText("");
     }
 
     @SuppressWarnings("unchecked")
