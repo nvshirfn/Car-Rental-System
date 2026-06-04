@@ -232,20 +232,44 @@ public class SignUp extends javax.swing.JFrame {
             return;
         }
         // Validate if the password field is empty.
-        if (jPass.getText().equals(""))
+        if (new String(jPass.getPassword()).equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out password");
             return;
         }
         // Validate if the confirm password field is empty.
-        if (jConfirmPass.getText().equals(""))
+        if (new String(jConfirmPass.getPassword()).equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please confirm your password");
             return;
         }
-        
-        if(jPass.getText().equals(jConfirmPass.getText()))// Check if the password matches the confirmation password.
+
+        if(new String(jPass.getPassword()).equals(new String(jConfirmPass.getPassword())))// Check if the password matches the confirmation password.
         {
+            // Check if email is already registered.
+            try
+            {
+                FileReader checkRead = new FileReader("data/Register.txt");
+                java.util.Scanner checkFile = new java.util.Scanner(checkRead);
+                while (checkFile.hasNextLine())
+                {
+                    String line = checkFile.nextLine();
+                    if (line.trim().isEmpty()) continue;
+                    java.util.StringTokenizer st = new java.util.StringTokenizer(line, ",");
+                    if (st.hasMoreTokens() && st.nextToken().equals(jEmail.getText()))
+                    {
+                        checkFile.close();
+                        JOptionPane.showMessageDialog(null, "Email is already registered!", "Message", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                }
+                checkFile.close();
+            }
+            catch (Exception e)
+            {
+                // Register.txt may not exist yet; proceed to create it
+            }
+
             try
             {
                 // Open the file for appending new user data.
@@ -253,21 +277,20 @@ public class SignUp extends javax.swing.JFrame {
                 PrintWriter print = new PrintWriter(write);
                 // Write the email and password to the file in "email,password" format.
                 String email = jEmail.getText();
-                String pass = jPass.getText();
+                String pass = new String(jPass.getPassword());
                 print.print(email + "," + pass + "\n");
                 print.close();// Close the writer after finishing.
             }
-            // Get the email and password inputs.
             catch (Exception e)
             {
-                // Print error details if an exception occurs
-                System.out.print("Error: " + e);
+                JOptionPane.showMessageDialog(null, "Error saving account: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                return;
             }
-        
+
             JOptionPane.showMessageDialog(null, "Sign Up Successful!" );
             // Open the Login frame and close the current frame.
             Login LoginFrame = new Login();
-            LoginFrame.show();
+            LoginFrame.setVisible(true);
             dispose();
             
         }
@@ -326,13 +349,13 @@ public static void main(String args[]) {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Payment_Method.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(SignUp.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Payment_Method.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(SignUp.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Payment_Method.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(SignUp.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Payment_Method.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(SignUp.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
         //</editor-fold>

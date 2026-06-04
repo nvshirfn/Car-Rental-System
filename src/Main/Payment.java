@@ -16,6 +16,7 @@ public class Payment extends javax.swing.JFrame {
     // Declare static variables for promotional discount and its description.
     public static double promo;
     public static String strPromo;
+    private boolean promoApplied = false;
     // Instance variables for car details and location.
     private String carName; 
     private double carPrice;
@@ -422,31 +423,35 @@ public class Payment extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         //redirect to payment method page
         PaymentMethod method = new PaymentMethod(carName,location);
-        method.show();
+        method.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         //redirect to date and time page
         DateTime dt = new DateTime();
-        dt.show();
+        dt.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // Declare variables for promo code and promotion amount.
-        String strPromo; double promotion=0.0;
+        // Prevent applying the promo code more than once.
+        if (promoApplied) {
+            JOptionPane.showMessageDialog(null, "Promo code already applied!", "Message", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         // Check if the entered promo code matches "DRIVEWITHUS".
         if(promoText.getText().equals("DRIVEWITHUS")){
-            promotion=10.00;// Apply a RM10 discount.
-            AddsOn.tCost=AddsOn.tCost-promotion;// Update total cost after applying discount.
-            JOptionPane.showMessageDialog(null, "RM10 Discount Redeemed!" );// Show success message.
+            double promotion = 10.00;
+            AddsOn.tCost = AddsOn.tCost - promotion;// Update total cost after applying discount.
+            promo = promotion;
+            promoApplied = true;
+            tCostlbl.setText(String.format("RM%.2f", AddsOn.tCost));// Refresh the displayed total.
+            JOptionPane.showMessageDialog(null, "RM10 Discount Redeemed!");// Show success message.
         }
         else{
-            promotion=0.0;// No discount for invalid promo codes.
-            JOptionPane.showMessageDialog(null, "Invalid Promo Code!", "Message", JOptionPane.ERROR_MESSAGE);// Show error message.
+            JOptionPane.showMessageDialog(null, "Invalid Promo Code!", "Message", JOptionPane.ERROR_MESSAGE);
         }
-        promo=promotion;
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

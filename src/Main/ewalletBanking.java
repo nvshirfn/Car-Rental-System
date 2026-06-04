@@ -4,8 +4,6 @@
  */
 package Main;
 
-import static Main.onlineBanking.printDate;
-import static Main.onlineBanking.printTime;
 import com.raven.datechooser.SelectedDate;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -208,8 +206,8 @@ public class ewalletBanking extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         //redirect to payment method page
-        PaymentMethod method = new PaymentMethod();
-        method.show();
+        PaymentMethod method = new PaymentMethod(carName, location);
+        method.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -320,7 +318,7 @@ public class ewalletBanking extends javax.swing.JFrame {
             }
                  // Show the receipt page
                 Receipt receipt = new Receipt(carName,location,bName,printTime,printDate);
-                 receipt.show();
+                 receipt.setVisible(true);
                  dispose();
             }
             

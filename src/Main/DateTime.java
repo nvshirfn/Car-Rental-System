@@ -388,30 +388,50 @@ public class DateTime extends javax.swing.JFrame {
     }//GEN-LAST:event_endTimeActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        
+
+        // Validate that the user confirmed both dates (jButton4 sets passStartDate, jButton5 sets passEndDate).
+        if (passStartDate == null || passEndDate == null)
+        {
+            javax.swing.JOptionPane.showMessageDialog(null, "Please select and confirm both start and end dates.", "Missing Date", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Validate that end date is not before start date.
+        if (passEndDate.isBefore(passStartDate))
+        {
+            javax.swing.JOptionPane.showMessageDialog(null, "End date cannot be before start date.", "Invalid Date Range", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         // Retrieve the selected start and end times from the time pickers.
         String startTimeStr = timePicker1.getSelectedTime();
         String endTimeStr = timePicker2.getSelectedTime();
         strtTime=startTimeStr;// Store the start time as a string.
-        
+
         // Define a formatter to parse the time strings in the format "hh:mm a".
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
         // Parse the start and end times into LocalTime objects.
         LocalTime startTimeParsed = LocalTime.parse(startTimeStr, formatter);
         LocalTime endTimeParsed = LocalTime.parse(endTimeStr, formatter);
-        
-        // Calculate the difference in hours and minutes between the start and end times.
+
+        // Calculate the difference in hours between the start and end times.
         long hours = ChronoUnit.HOURS.between(startTimeParsed, endTimeParsed);
-        long minutes = ChronoUnit.MINUTES.between(startTimeParsed, endTimeParsed) % 60;
-        
+
+        // For same-day bookings, end time must be after start time.
+        if (difference == 0 && hours <= 0)
+        {
+            javax.swing.JOptionPane.showMessageDialog(null, "End time must be after start time for same-day bookings.", "Invalid Time Range", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         // Store the calculated hours and parsed times for further use.
         calcHours=hours;
         passStartTime=startTimeParsed;
         passEndTime=endTimeParsed;
-        
+
         // Open the Location frame and close the current frame.
         Location loc = new Location();
-        loc.show();
+        loc.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -474,29 +494,9 @@ public class DateTime extends javax.swing.JFrame {
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
         MainPage mp = new MainPage();
-        mp.show();
+        mp.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton8ActionPerformed
-    
-    private void calculateTimeDifference()
-    {
-        // Retrieve the selected start and end times from the time pickers.
-        String startTimeStr = timePicker1.getSelectedTime();
-        String endTimeStr = timePicker2.getSelectedTime();
-        
-        // Define a formatter to parse the time strings in the format "hh:mm a".
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
-        
-        // Parse the start and end times into LocalTime objects.
-        LocalTime startTimeParsed = LocalTime.parse(startTimeStr, formatter);
-        LocalTime endTimeParsed = LocalTime.parse(endTimeStr, formatter);
-        
-        long hours = ChronoUnit.HOURS.between(startTimeParsed, endTimeParsed);// Calculate the difference in hours between the start and end times.
-        long minutes = ChronoUnit.MINUTES.between(startTimeParsed, endTimeParsed) % 60;
-        
-        // Store the calculated hours for further use.
-        calcHours=hours;
-    }
    
     
     /**

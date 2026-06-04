@@ -241,45 +241,49 @@ public class PaymentMethod extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-       
+
         // Check which button is selected and assign the respective bank name.
         if(button1.isSelected()){ // If Maybank is selected.
             String bName = "Maybank";
-            onlineBanking online = new onlineBanking(carName,location,bName);// Open online banking screen for Maybank.
-            online.show();
+            onlineBanking online = new onlineBanking(carName,location,bName);
+            online.setVisible(true);
             dispose();
         }
         else if(button2.isSelected()){ // If CIMB is selected.
             String bName = "CIMB";
-            onlineBanking online = new onlineBanking(carName,location,bName);// Open online banking screen for CIMB.
-            online.show();
+            onlineBanking online = new onlineBanking(carName,location,bName);
+            online.setVisible(true);
             dispose();
         }
         else if(button3.isSelected()){ // If Public Bank is selected.
             String bName = "Public Bank";
-            onlineBanking online = new onlineBanking(carName,location,bName);// Open online banking screen for Public bank..
-            online.show();
+            onlineBanking online = new onlineBanking(carName,location,bName);
+            online.setVisible(true);
             dispose();
         }
-        else if(button4.isSelected()){ // If tng is selected.
+        else if(button4.isSelected()){ // If Touch 'N Go is selected.
             String bName = "Tng";
-            ewalletBanking wallet = new ewalletBanking(carName,location,bName);//Open e-wallet banking screen for tng.
-            wallet.show();
+            ewalletBanking wallet = new ewalletBanking(carName,location,bName);
+            wallet.setVisible(true);
             dispose();
         }
-        else if(button5.isSelected()){ // If duitnowis selected.
+        else if(button5.isSelected()){ // If DuitNow is selected.
             String bName = "DuitNow";
-            ewalletBanking wallet = new ewalletBanking(carName,location,bName);//Open e-wallet banking screen for DuitNow.
-            wallet.show();
+            ewalletBanking wallet = new ewalletBanking(carName,location,bName);
+            wallet.setVisible(true);
             dispose();
         }
-        else if(button6.isSelected()){ // If boost is selected.
+        else if(button6.isSelected()){ // If Boost is selected.
             String bName = "Boost";
-            ewalletBanking wallet = new ewalletBanking(carName,location,bName);//Open e-wallet banking screen for Boost.
-            wallet.show();
+            ewalletBanking wallet = new ewalletBanking(carName,location,bName);
+            wallet.setVisible(true);
             dispose();
         }
-        
+        else {
+            // No payment method selected — warn the user.
+            javax.swing.JOptionPane.showMessageDialog(null, "Please select a payment method.", "No Selection", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
+
     }//GEN-LAST:event_jButton7ActionPerformed
 
     /**

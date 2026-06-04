@@ -199,7 +199,7 @@ public class Login extends javax.swing.JFrame {
             return;
         }
         // Check if the password field is empty.
-        else if(jPassword.getText().equals(""))
+        else if(new String(jPassword.getPassword()).equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out password!");
             return;
@@ -224,7 +224,7 @@ public class Login extends javax.swing.JFrame {
                 String password = st.nextToken();// Second token is the password.
                
                 // Check if the input matches the stored email and password.
-                if(jEmail.getText().equals(email) && jPassword.getText().equals(password))
+                if(jEmail.getText().equals(email) && new String(jPassword.getPassword()).equals(password))
                 {
                     loginSuccessful = true;// Set the flag to true if the credentials match.
                     break;
@@ -253,15 +253,14 @@ public class Login extends javax.swing.JFrame {
         
         catch (Exception e)
         {
-            // Display an error message if the login fails.
-            System.out.print("Error: " + e);
+            JOptionPane.showMessageDialog(null, "Error reading user data: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
         
     }//GEN-LAST:event_bloginActionPerformed
 
     private void bexitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bexitActionPerformed
         MainPage mp = new MainPage();
-        mp.show();
+        mp.setVisible(true);
         dispose();
     }//GEN-LAST:event_bexitActionPerformed
 

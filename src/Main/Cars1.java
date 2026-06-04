@@ -35,6 +35,10 @@ public class Cars1 extends javax.swing.JFrame {
     private void scaleCarImages() {
         scaleLabel(jLabel4);
         scaleLabel(jLabel3);
+        fixIconLabel(jLabel18, "🚗"); fixIconLabel(jLabel17, "💺");
+        fixIconLabel(jLabel16, "⛽"); fixIconLabel(jLabel15, "⚙");
+        fixIconLabel(jLabel11, "🚗"); fixIconLabel(jLabel12, "💺");
+        fixIconLabel(jLabel13, "⛽"); fixIconLabel(jLabel14, "⚙");
     }
 
     private void scaleLabel(javax.swing.JLabel label) {
@@ -42,6 +46,16 @@ public class Cars1 extends javax.swing.JFrame {
         if (icon != null && icon.getImage() != null) {
             java.awt.Image scaled = icon.getImage().getScaledInstance(200, 130, java.awt.Image.SCALE_SMOOTH);
             label.setIcon(new javax.swing.ImageIcon(scaled));
+        }
+    }
+
+    private void fixIconLabel(javax.swing.JLabel label, String emoji) {
+        javax.swing.ImageIcon icon = (javax.swing.ImageIcon) label.getIcon();
+        if (icon == null || icon.getImage() == null) {
+            label.setIcon(null);
+            label.setText(emoji);
+            label.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
+            label.setForeground(java.awt.Color.WHITE);
         }
     }
     

@@ -258,8 +258,8 @@ public class onlineBanking extends javax.swing.JFrame {
     }//GEN-LAST:event_cardTextActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        PaymentMethod method = new PaymentMethod();
-        method.show();
+        PaymentMethod method = new PaymentMethod(carName, location);
+        method.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -372,7 +372,7 @@ public class onlineBanking extends javax.swing.JFrame {
             }
                 // Show the receipt page
                 Receipt receipt = new Receipt(carName,location,bName,printTime,printDate);
-                receipt.show();
+                receipt.setVisible(true);
                 dispose();
             }
 
