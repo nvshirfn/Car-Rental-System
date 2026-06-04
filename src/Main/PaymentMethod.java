@@ -34,6 +34,18 @@ public class PaymentMethod extends javax.swing.JFrame {
         applyBankFallback(jButton4, "TNG",          new java.awt.Color(0, 174, 239));
         applyBankFallback(jButton5, "DUITNOW",      new java.awt.Color(255, 50, 50));
         applyBankFallback(jButton6, "BOOST",        new java.awt.Color(255, 102, 0));
+
+        // Fix Pay button if its icon is missing
+        javax.swing.Icon payIcon = jButton7.getIcon();
+        boolean payMissing = (payIcon == null) ||
+                             (payIcon instanceof javax.swing.ImageIcon &&
+                              ((javax.swing.ImageIcon) payIcon).getIconWidth() <= 0);
+        if (payMissing) {
+            jButton7.setIcon(null);
+            jButton7.setText("<html><center>PAY<br>NOW</center></html>");
+            jButton7.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+            jButton7.setForeground(java.awt.Color.WHITE);
+        }
     }
 
     private void applyBankFallback(javax.swing.JButton button, String name, java.awt.Color bg) {
