@@ -44,6 +44,11 @@ public class DateTime extends javax.swing.JFrame {
 
     public DateTime() {
         initComponents();
+        // Remove missing border images and collapse the space they reserved
+        jPanel1.setVisible(false);
+        jLabel9.setPreferredSize(new java.awt.Dimension(0, 0));
+        jLabel9.setVisible(false);
+        pack();
         setLocationRelativeTo(null); // Center the frame on the screen.
         fixButtonIcons();
         
