@@ -1,1 +1,3 @@
-﻿Maybank,user1,pass123
+Tng,user1,pass123
+DuitNow,user2,pass456
+Boost,user3,pass789
