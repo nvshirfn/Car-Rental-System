@@ -519,8 +519,8 @@ public class DateTime extends javax.swing.JFrame {
     }
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
-        MainPage mp = new MainPage();
-        mp.setVisible(true);
+        Login login = new Login();
+        login.setVisible(true);
         dispose();
     }//GEN-LAST:event_jButton8ActionPerformed
    

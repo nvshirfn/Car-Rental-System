@@ -8,7 +8,6 @@ import java.io.PrintWriter;
 import java.io.FileReader;
 import java.util.StringTokenizer;
 
-import Content.Home;
 
 public class Login extends javax.swing.JFrame {
 
@@ -261,9 +260,7 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_bloginActionPerformed
 
     private void bexitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bexitActionPerformed
-        MainPage mp = new MainPage();
-        mp.setVisible(true);
-        dispose();
+        System.exit(0);
     }//GEN-LAST:event_bexitActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
