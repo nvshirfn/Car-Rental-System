@@ -45,6 +45,7 @@ public class DateTime extends javax.swing.JFrame {
     public DateTime() {
         initComponents();
         setLocationRelativeTo(null); // Center the frame on the screen.
+        fixButtonIcons();
         
         // Add an event listener to the first time picker for time selection.
         timePicker1.addEventTimePicker(new EventTimePicker(){
@@ -491,6 +492,26 @@ public class DateTime extends javax.swing.JFrame {
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
          timePicker2.showPopup(this, 280,280);
     }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void fixButtonIcons() {
+        fixIconButton(jButton2, "📅");
+        fixIconButton(jButton3, "📅");
+        fixIconButton(jButton4, "✔");
+        fixIconButton(jButton5, "✔");
+    }
+
+    private void fixIconButton(javax.swing.JButton button, String fallbackText) {
+        javax.swing.Icon icon = button.getIcon();
+        boolean missing = (icon == null) ||
+                          (icon instanceof javax.swing.ImageIcon &&
+                           ((javax.swing.ImageIcon) icon).getIconWidth() <= 0);
+        if (missing) {
+            button.setIcon(null);
+            button.setText(fallbackText);
+            button.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
+            button.setForeground(java.awt.Color.BLACK);
+        }
+    }
 
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
         MainPage mp = new MainPage();
