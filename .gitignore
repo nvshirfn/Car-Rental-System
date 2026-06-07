@@ -2,3 +2,7 @@ build/
 dist/
 *.tmp.*
 nbproject/private/
+
+# Runtime-generated data files — cleared at startup, not source
+data/BookingDetails.txt
+data/Receipt.txt
