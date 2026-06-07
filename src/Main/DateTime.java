@@ -8,18 +8,11 @@ import com.raven.datechooser.SelectedDate;
 import com.raven.event.EventTimePicker;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-import javax.swing.JTextField;
 
 
 
@@ -503,6 +496,21 @@ public class DateTime extends javax.swing.JFrame {
         fixIconButton(jButton3, "📅");
         fixIconButton(jButton4, "✔");
         fixIconButton(jButton5, "✔");
+
+        // Snap all date-row buttons to the text field's y-coordinate and height
+        // so calendar and confirm buttons are perfectly aligned with the date fields.
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            alignToField(jButton2, txDate1);
+            alignToField(jButton4, txDate1);
+            alignToField(jButton3, txDate2);
+            alignToField(jButton5, txDate2);
+        });
+    }
+
+    private void alignToField(javax.swing.JButton button, javax.swing.JTextField field) {
+        java.awt.Rectangle ref = field.getBounds();
+        java.awt.Rectangle b   = button.getBounds();
+        button.setBounds(b.x, ref.y, b.width, ref.height);
     }
 
     private void fixIconButton(javax.swing.JButton button, String fallbackText) {
