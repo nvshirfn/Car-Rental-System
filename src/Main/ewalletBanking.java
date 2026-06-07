@@ -216,49 +216,55 @@ public class ewalletBanking extends javax.swing.JFrame {
     }//GEN-LAST:event_userTextActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // Get the selected date from the date chooser.
-        SelectedDate d1 = chooseDate1.getSelectedDate();
-        java.time.LocalDate date1 = java.time.LocalDate.of(d1.getYear(), d1.getMonth(), d1.getDay());
-        printDate=date1;// Store the selected date for later use.
-        
-        // Get the selected time from the time picker and parse it to a LocalTime object.
-        String startTimeStr = chooseTime1.getSelectedTime();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
-        LocalTime startTimeParsed = LocalTime.parse(startTimeStr, formatter);
-        printTime = startTimeParsed;// Store the parsed time for later use.
-        
-        // Check if the username text field is empty.
-        if(userText.getText().equals(""))
+        // Validate text fields before attempting to parse date/time.
+        if (userText.getText().equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out username!");
-            return;// Stop further execution if username is not entered.
+            return;
         }
-        // Check if the password text field is empty.
-        else if(passText.getText().equals(""))
+        else if (new String(passText.getPassword()).equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out password!");
-            return;// Stop further execution if password is not entered.
+            return;
         }
-        
-         boolean paymentSuccessful = false;// Flag to check if payment is successful
-        
+
+        // Parse selected date — show warning if none chosen.
+        SelectedDate d1 = chooseDate1.getSelectedDate();
+        if (d1 == null) {
+            JOptionPane.showMessageDialog(null, "Please select a transaction date.");
+            return;
+        }
+        printDate = java.time.LocalDate.of(d1.getYear(), d1.getMonth(), d1.getDay());
+
+        // Parse selected time — show warning if none chosen.
+        String startTimeStr = chooseTime1.getSelectedTime();
+        if (startTimeStr == null || startTimeStr.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please select a transaction time.");
+            return;
+        }
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
+        printTime = LocalTime.parse(startTimeStr, formatter);
+
+        boolean paymentSuccessful = false;// Flag to check if payment is successful
+
         try
         {
             // Reading the stored eWallet banking information from a file
             FileReader read = new FileReader("data/eWalletBankingInfo.txt");
             Scanner inFile = new Scanner(read);
-            
+
             // Loop through each line in the file
             while(inFile.hasNextLine())
             {
                 String line = inFile.nextLine();
+                if (line.trim().isEmpty()) continue;
                 StringTokenizer st = new StringTokenizer(line, ",");
                  // Extract bank information from each line
                 String bankName = st.nextToken();
                 String username = st.nextToken();
                 String password = st.nextToken();
                 // Check if the provided details match
-                if(bName.equals(bankName) && userText.getText().equals(username) && passText.getText().equals(password))
+                if(bName.equals(bankName) && userText.getText().equals(username) && new String(passText.getPassword()).equals(password))
                 {
                     paymentSuccessful = true;// Set the flag to true if match found
                     break;

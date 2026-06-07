@@ -44,6 +44,19 @@ public class DateTime extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null); // Center the frame on the screen.
         fixButtonIcons();
+
+        // Hook into jPanel2's layout cycle so alignment survives every pack/resize.
+        jPanel2.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    alignToField(jButton2, txDate1);
+                    alignToField(jButton4, txDate1);
+                    alignToField(jButton3, txDate2);
+                    alignToField(jButton5, txDate2);
+                });
+            }
+        });
         
         // Add an event listener to the first time picker for time selection.
         timePicker1.addEventTimePicker(new EventTimePicker(){
@@ -404,8 +417,12 @@ public class DateTime extends javax.swing.JFrame {
 
         // Retrieve the selected start and end times from the time pickers.
         String startTimeStr = timePicker1.getSelectedTime();
-        String endTimeStr = timePicker2.getSelectedTime();
-        strtTime=startTimeStr;// Store the start time as a string.
+        String endTimeStr   = timePicker2.getSelectedTime();
+        if (startTimeStr == null || startTimeStr.isEmpty() || endTimeStr == null || endTimeStr.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Please select both start and end times.", "Missing Time", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        strtTime = startTimeStr;
 
         // Define a formatter to parse the time strings in the format "hh:mm a".
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
@@ -451,13 +468,13 @@ public class DateTime extends javax.swing.JFrame {
     }//GEN-LAST:event_txDate1ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // Retrieve the selected start date from the date chooser.
         SelectedDate d1 = dateChooser1.getSelectedDate();
-        System.out.println(d1.getDay() + "-" + d1.getMonth() + "-" + d1.getYear());
-        System.out.print("Text : " + txDate1.getText() + "\n");
-        
-     
-       
+        if (d1 == null) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Please select a start date first.", "Missing Date", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        passStartDate = java.time.LocalDate.of(d1.getYear(), d1.getMonth(), d1.getDay());
+        javax.swing.JOptionPane.showMessageDialog(null, "Start date confirmed: " + passStartDate, "Confirmed", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed

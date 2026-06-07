@@ -264,35 +264,39 @@ public class onlineBanking extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-         // Get the selected date from the date chooser.
-        SelectedDate d1 = chooseDate.getSelectedDate();
-        java.time.LocalDate date1 = java.time.LocalDate.of(d1.getYear(), d1.getMonth(), d1.getDay());
-        printDate=date1;
-        
-        // Get the selected time from the time picker and parse it to a LocalTime object.
-        String startTimeStr = chooseTime.getSelectedTime();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
-        LocalTime startTimeParsed = LocalTime.parse(startTimeStr, formatter);
-        printTime = startTimeParsed;
-        
-        // Check if the card number text field is empty.
+        // Validate text fields before attempting to parse date/time.
         if (cardText.getText().equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out card number!");
             return;
         }
-        // Check if the username text field is empty.
-        else if(userText.getText().equals(""))
+        else if (userText.getText().equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out username!");
             return;
         }
-        // Check if the password text field is empty.
-        else if(passText.getText().equals(""))
+        else if (new String(passText.getPassword()).equals(""))
         {
             JOptionPane.showMessageDialog(null, "Please fill out password!");
             return;
         }
+
+        // Parse selected date — show warning if none chosen.
+        SelectedDate d1 = chooseDate.getSelectedDate();
+        if (d1 == null) {
+            JOptionPane.showMessageDialog(null, "Please select a transaction date.");
+            return;
+        }
+        printDate = java.time.LocalDate.of(d1.getYear(), d1.getMonth(), d1.getDay());
+
+        // Parse selected time — show warning if none chosen.
+        String startTimeStr = chooseTime.getSelectedTime();
+        if (startTimeStr == null || startTimeStr.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please select a transaction time.");
+            return;
+        }
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
+        printTime = LocalTime.parse(startTimeStr, formatter);
 
         boolean paymentSuccessful = false;// Flag to check if payment is successful
 
@@ -305,6 +309,7 @@ public class onlineBanking extends javax.swing.JFrame {
             while(inFile.hasNextLine())
             {
                 String line = inFile.nextLine();
+                if (line.trim().isEmpty()) continue;
                 StringTokenizer st = new StringTokenizer(line, ",");
                  // Extract bank information from each line
                 String bankName = st.nextToken();
@@ -312,7 +317,7 @@ public class onlineBanking extends javax.swing.JFrame {
                 String username = st.nextToken();
                 String password = st.nextToken();
                 // Check if the provided details match
-                if(bName.equals(bankName) && cardText.getText().equals(cardNum) && userText.getText().equals(username) && passText.getText().equals(password))
+                if(bName.equals(bankName) && cardText.getText().equals(cardNum) && userText.getText().equals(username) && new String(passText.getPassword()).equals(password))
                 {
                     paymentSuccessful = true;// Set the flag to true if match found
                     break;
